@@ -12,6 +12,6 @@ func (e *CustomError) Error() string {
 }
 
 func main() {
-	err := &CustomError{Message: "This is a custom error", Code: 1}
+	err := &CustomError{"This is a custom error", 1}
 	fmt.Println(err)
 }
