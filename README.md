@@ -108,6 +108,16 @@ Save the profile and start a new PowerShell session. You can then run `gr guessi
 ./run.sh guessing_game
 ```
 
+To use the shorter `gr` command, add this function to your `~/.bashrc`, replacing the example with the full path to this repository's `run.sh`:
+
+```bash
+gr() {
+  '/path/to/repo/run.sh' "$@"
+}
+```
+
+Reload the file with `source ~/.bashrc` or open a new Bash session. Run `gr` from the repository root; `"$@"` forwards all arguments to `run.sh`.
+
 If multiple projects match your search term, the scripts will list them so you can be more specific.
 
 For the servers in the `02_networking` section, they will listen on `http://localhost:8080` by default.
