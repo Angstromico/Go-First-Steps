@@ -80,6 +80,19 @@ For even faster execution, you can use the provided scripts from the root. They 
 .\run.ps1 guessing_game
 ```
 
+To use the shorter `gr` command in the current PowerShell session, run this from the repository root:
+
+```powershell
+Set-Alias -Name gr -Value (Resolve-Path .\run.ps1)
+gr guessing_game
+```
+
+For a persistent alias, add the following line to your PowerShell profile (open it with `notepad $PROFILE`) and replace the example path with the full path to this repository's `run.ps1`:
+
+```powershell
+Set-Alias -Name gr -Value 'C:\path\to\repo\run.ps1'
+```
+
 #### Bash (Linux/macOS/Git Bash)
 ```bash
 ./run.sh hello
@@ -87,8 +100,6 @@ For even faster execution, you can use the provided scripts from the root. They 
 ```
 
 If multiple projects match your search term, the scripts will list them so you can be more specific.
-
-> **Tip:** You can add an alias to your profile to make this even shorter (e.g., `gr guessing_game`).
 
 For the servers in the `02_networking` section, they will listen on `http://localhost:8080` by default.
 
