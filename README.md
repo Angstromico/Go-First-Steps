@@ -87,11 +87,20 @@ Set-Alias -Name gr -Value (Resolve-Path .\run.ps1)
 gr guessing_game
 ```
 
-For a persistent alias, add the following line to your PowerShell profile (open it with `notepad $PROFILE`) and replace the example path with the full path to this repository's `run.ps1`:
+To make `gr` available whenever PowerShell starts, add a function to your PowerShell profile. The profile is a script PowerShell runs at startup. Create it if needed, then open it:
 
 ```powershell
-Set-Alias -Name gr -Value 'C:\path\to\repo\run.ps1'
+if (!(Test-Path $PROFILE)) { New-Item -ItemType File -Path $PROFILE -Force }
+notepad $PROFILE
 ```
+
+Add this function to the profile, replacing the example with the full path to this repository's `run.ps1`:
+
+```powershell
+function gr { & 'C:\path\to\repo\run.ps1' @args }
+```
+
+Save the profile and start a new PowerShell session. You can then run `gr guessing_game` from any directory; `@args` forwards the arguments to `run.ps1`.
 
 #### Bash (Linux/macOS/Git Bash)
 ```bash
